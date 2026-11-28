@@ -4,12 +4,14 @@ package main
 import (
 	"context"
 	"fmt"
-	"github.com/AvengeMedia/dankgo/lyrics"
+	"io"
 	"os"
 	"os/exec"
 	"path"
 	"strings"
 	"time"
+
+	"github.com/duxlabs-dev/dux-go/lyrics"
 )
 
 func main() {
@@ -61,7 +63,7 @@ func main() {
 		return
 	}
 
-	if len(result.Synced) == 0 {
+	if len(result.Synced) == 0 && !result.Instrumental {
 		cmd := exec.Command("rmpc", "remote", "--pid", pid, "status", "No synced lyrics.")
 		cmd.Run()
 		os.Exit(0)
@@ -74,8 +76,15 @@ func main() {
 	} else {
 		fmt.Fprintf(&sb, "\n")
 	}
-	for _, line := range result.Synced {
-		fmt.Fprintf(&sb, "%s%s\n", formatSeconds(line.Start), line.Text)
+	if !result.Instrumental {
+		for _, line := range result.Synced {
+			// timestamp := time.Duration(line.Start)
+			// fmt.Fprintf(&sb, "[%02d:%02d.%03d]", int(timestamp.Minutes()), int(timestamp.Seconds()), int(timestamp.Milliseconds()))
+			formatSeconds(line.Start, &sb)
+			fmt.Fprintf(&sb, "%s\n", line.Text)
+		}
+	} else {
+		fmt.Fprintf(&sb, "[au:instrumental]")
 	}
 	file, err := os.Create(lrcFile)
 	if err != nil {
@@ -92,12 +101,12 @@ func main() {
 	cmd2.Run()
 }
 
-func formatSeconds(sec lyrics.Seconds) string {
+func formatSeconds(sec lyrics.Seconds, sb io.Writer) {
 	duration := time.Duration(sec * lyrics.Seconds(time.Second))
 
 	minutes := int(duration.Minutes())
 	seconds := int(duration.Seconds()) % 60
 	milliseconds := (duration.Milliseconds()) % 1000
 
-	return fmt.Sprintf("[%02d:%02d.%03d]", minutes, seconds, milliseconds)
+	fmt.Fprintf(sb, "[%02d:%02d.%03d]", minutes, seconds, milliseconds)
 }
