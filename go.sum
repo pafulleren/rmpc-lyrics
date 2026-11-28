@@ -1,5 +1,11 @@
-github.com/AvengeMedia/dankgo v1.6.3-0.20260930202437-c5a872ad72bd h1:qjosoyzZdmMvS3Mz8jh856jiGva4pXuSp8oSX8K1huI=
-github.com/AvengeMedia/dankgo v1.6.3-0.20260930202437-c5a872ad72bd/go.mod h1:Fj+FTCumlv8YjKmdv75DREJuGmqU9EnGpBroZuCWc/k=
+github.com/AvengeMedia/dankgo v1.6.3-0.20261002183723-89c5da47808e h1:e+1HFB8f5SRCmwRoD7tWbBX7Z7jWUw2h0Z1ohcrE2mU=
+github.com/AvengeMedia/dankgo v1.6.3-0.20261002183723-89c5da47808e/go.mod h1:Fj+FTCumlv8YjKmdv75DREJuGmqU9EnGpBroZuCWc/k=
+github.com/AvengeMedia/dankgo v1.6.3-0.20261004200250-d115aba4d9b6 h1:DiOcrbV1vRuh9CFKcSkEmd7QE+IUd5fLjVrn1vwDafU=
+github.com/AvengeMedia/dankgo v1.6.3-0.20261004200250-d115aba4d9b6/go.mod h1:Fj+FTCumlv8YjKmdv75DREJuGmqU9EnGpBroZuCWc/k=
+github.com/duxlabs-dev/dux-go v1.6.3-0.20261024072205-827c879f557a h1:AgR1FUYWhq5JgptZy0dwk1vsuHCXmOjxLFkB6iS/uTc=
+github.com/duxlabs-dev/dux-go v1.6.3-0.20261024072205-827c879f557a/go.mod h1:b+hBqIgOVAmlFKJ+33SY2pH4kJjXpifNeioPMxwC4Nk=
+github.com/duxlabs-dev/dux-go v1.6.3-0.20261125135346-0f7c1e6cb026 h1:DVvPEBcWw6U+RjUy+IiZ9hKedPi14yxD8HWztlkwDLk=
+github.com/duxlabs-dev/dux-go v1.6.3-0.20261125135346-0f7c1e6cb026/go.mod h1:b67p+bMQvy+LqsAXCAOERXutm4SbQuTeqKsGeEnqR8w=
 golang.org/x/sync v0.23.0 h1:KameEIfc1IkluZyXWLn39Wd4tURc6GbCiISGiZm2bQk=
 golang.org/x/sync v0.23.0/go.mod h1:sUUOizhqBxiL6pEWpqNLUiaJn1ShEbZ6BBqskPbjZm0=
 gopkg.in/check.v1 v0.0.0-20161208181325-20d25e280405 h1:yhCVgyC4o1eVCa2tZl7eS0r+SDo693bJlVdllGtEeKM=
